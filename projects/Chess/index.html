@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chess - School Project</title>
+  <style>
+    *{box-sizing:border-box}
+    html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#101827;font-family:Arial,sans-serif}
+    .game-frame{position:absolute;inset:0;width:100%;height:100%;border:0;background:#fff}
+    .quit-btn{position:fixed;z-index:9999;top:16px;right:18px;display:inline-flex;align-items:center;justify-content:center;min-width:82px;padding:11px 20px;border:0;border-radius:10px;background:#dc3545;color:#fff;text-decoration:none;font-size:14px;font-weight:800;box-shadow:0 4px 14px rgba(0,0,0,.28);transition:background .2s,transform .2s}
+    .quit-btn:hover{background:#b92332;transform:translateY(-2px)}
+    .quit-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+    @media(max-width:600px){.quit-btn{top:10px;right:10px;min-width:70px;padding:9px 15px}}
+  </style>
+</head>
+<body>
+  <iframe class="game-frame" src="https://pierremina.github.io/T-chess/" title="Chess game" allow="fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <a class="quit-btn" href="index.html">Quit</a>
+</body>
+</html>

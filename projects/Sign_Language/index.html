@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Learn 20 beginner American Sign Language signs.">
+<title>Isharaty | Learn American Sign Language</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+    <a class="quit-btn" href="../../index.html" aria-label="العودة إلى المشروع الرئيسي">Quit</a><div class="brand">🤟 Isharaty</div><h1>Learn American Sign Language (ASL)</h1><p>Explore 20 beginner signs, learn how they are formed, discover when to use them, and test your knowledge.</p><div class="stats"><span>📚 <b id="totalCount">20</b> signs</span><span>⭐ Your score: <b id="score">0</b></span></div></header>
+<main><nav class="tabs" aria-label="Game sections"><button class="tab active" data-view="learn">📖 Learn Signs</button><button class="tab" data-view="quiz">🧠 Take the Quiz</button></nav>
+<section id="learnView"><div class="toolbar"><input id="search" type="search" placeholder="Search for a sign..." aria-label="Search signs"><select id="category" aria-label="Filter by category"><option value="all">All categories</option><option value="Greetings">Greetings</option><option value="Daily needs">Daily needs</option><option value="Feelings">Feelings</option><option value="People and questions">People and questions</option><option value="Communication">Communication</option></select></div><p class="result-count" id="resultCount">Showing 20 signs</p><div id="cards" class="cards"></div></section>
+<section id="quizView" class="hidden"><div class="quiz-panel"><div class="progress"><div id="progressBar"></div></div><p class="muted" id="questionNumber">Question 1 of 10</p><h2 id="question">Which ASL sign is shown in the picture?</h2><p id="clue" class="clue">Look carefully at the sign picture, then choose its meaning.</p><div id="signPicture" class="sign-picture" role="img" aria-label="ASL sign visual prompt"><div id="signVisual" class="sign-visual">👋</div><div class="picture-caption">ASL SIGN PICTURE</div></div><div id="answers" class="answers"></div><div id="explanation" class="explanation hidden"></div><p id="feedback" aria-live="polite"></p><button id="nextQuestion" class="primary hidden">Next question →</button><button id="restartQuiz" class="secondary hidden">Restart quiz</button></div></section>
+</main><footer><p>The quiz uses visual sign cues for learning and practice. It is not a substitute for learning with a qualified ASL teacher or fluent signers.</p><p>ASL is a distinct language. It is not universal, and it is different from British Sign Language and Egyptian Sign Language.</p></footer><script src="script.js"></script>
+</body></html>

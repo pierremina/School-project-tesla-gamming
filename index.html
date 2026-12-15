@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tesla Games</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.css" integrity="sha512-x9WwyMYBnlXMNQ6kQ/Lyzu1NqIhLQKL5Oq6xByfXuRj7s9CskyCbLv/1IjqzJmXwFXWr0ov6jBV7Qbc0hh9nHg==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<section class="project">
+    <div class="navbar">
+        <div class="nav-r">
+            <h2>
+                <i class="fa-brands fa-tesla"></i>
+                Tesla</h2>
+        </div>
+        <div class="links">
+            <a href="index.html">Home</a>
+        </div>
+    </div>
+    <section class="container">
+        <div class="banner">
+            <div class="p">
+                <p>Welcome To <i class="fa-brands fa-tesla"></i>esla</p>
+                <h1>Browse Our Popular <br> Games Here</h1>
+            </div>
+        </div>
+        <div class="games">
+            <div class="h3">
+                <h3>Most Popular <p>Right now</p></h3>
+            </div>
+            <div class="d-g">
+                <div class="d-up">
+                    <div class="fortnite game-card">
+                        <img src="assets/images/chess.png" alt="Chess game" class="f-img">
+                        <div class="data"><div class="talk"><div class="ph5"><h5>Chess</h5><p>Strategy game</p></div></div></div>
+                        <a class="play-link" href="chess.html" data-game-id="chess" data-game-name="Chess" data-game-cat="Strategy game" data-game-img="assets/images/chess.png">Play Now</a>
+                    </div>
+                    <div class="fortnite game-card">
+                        <img src="assets/images/english.png" alt="English Test" class="f-img">
+                        <div class="data"><div class="talk"><div class="ph5"><h5>English Test</h5><p>Learn English</p></div></div></div>
+                        <a class="play-link" href="projects/English_Test/index.html" data-game-id="english" data-game-name="English Test" data-game-cat="Learn English" data-game-img="assets/images/english.png">Play Now</a>
+                    </div>
+                </div>
+                <div class="d-down">
+                    <div class="fortnite game-card">
+                        <img src="assets/images/sign.png" alt="Sign Language" class="f-img">
+                        <div class="data"><div class="talk"><div class="ph5"><h5>Sign Language</h5><p>Learn ASL</p></div></div></div>
+                        <a class="play-link" href="projects/Sign_Language/index.html" data-game-id="sign" data-game-name="Sign Language" data-game-cat="Learn ASL" data-game-img="assets/images/sign.png">Play Now</a>
+                    </div>
+                    <div class="fortnite game-card">
+                        <img src="assets/images/math.png" alt="Math Challenge" class="f-img">
+                        <div class="data"><div class="talk"><div class="ph5"><h5>Math Challenge</h5><p>Test Your Math Skills</p></div></div></div>
+                        <a class="play-link" href="projects/Math/math.html" data-game-id="math" data-game-name="Math Challenge" data-game-cat="Test Your Math Skills" data-game-img="assets/images/math.png">Play Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <br>
+        <br>
+        <br>
+        <br>
+        <div class="library">
+            <h4>Your Gaming <p>Library</p></h4>
+            <div id="library-rows"></div>
+        </div>
+    </section>
+</section>
+
+<script>
+(function () {
+    const STORAGE_KEY = 'tesla_gaming_library_v1';
+
+    const DEFAULT_GAMES = [
+        {
+            id: 'chess',
+            name: 'Chess',
+            category: 'Strategy game',
+            img: 'assets/images/chess.png',
+            href: 'chess.html',
+            lastPlayed: null
+        },
+        {
+            id: 'english',
+            name: 'English Test',
+            category: 'Learn English',
+            img: 'assets/images/english.png',
+            href: 'projects/English_Test/index.html',
+            lastPlayed: null
+        }
+    ];
+
+    function getLibrary() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return DEFAULT_GAMES.slice();
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed) || parsed.length === 0) return DEFAULT_GAMES.slice();
+            return parsed.slice(0, 2);
+        } catch (e) {
+            return DEFAULT_GAMES.slice();
+        }
+    }
+
+    function saveLibrary(list) {
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(list.slice(0, 2)));
+        } catch (e) {}
+    }
+
+    function formatApproxTimeAgo(timestamp) {
+        if (!timestamp) return 'Not played yet';
+        const diffSec = Math.max(1, Math.floor((Date.now() - timestamp) / 1000));
+
+        if (diffSec < 45) {
+            const s = Math.max(1, Math.round(diffSec));
+            return s === 1 ? '1 second ago' : `${s} seconds ago`;
+        }
+        const diffMin = diffSec / 60;
+        if (diffMin < 45) {
+            const m = Math.max(1, Math.round(diffMin));
+            return m === 1 ? '1 minute ago' : `${m} minutes ago`;
+        }
+        const diffHour = diffMin / 60;
+        if (diffHour < 20) {
+            const h = Math.max(1, Math.round(diffHour));
+            return h === 1 ? '1 hour ago' : `${h} hours ago`;
+        }
+        const diffDay = diffHour / 24;
+        if (diffDay < 25) {
+            const d = Math.max(1, Math.round(diffDay));
+            return d === 1 ? '1 day ago' : `${d} days ago`;
+        }
+        const diffMonth = diffDay / 30;
+        if (diffMonth < 11) {
+            const mo = Math.max(1, Math.round(diffMonth));
+            return mo === 1 ? '1 month ago' : `${mo} months ago`;
+        }
+        const y = Math.max(1, Math.round(diffDay / 365));
+        return y === 1 ? '1 year ago' : `${y} years ago`;
+    }
+
+    function recordGamePlay(gameObj) {
+        let lib = getLibrary();
+        lib = lib.filter(item => item.id !== gameObj.id);
+        lib.unshift({
+            id: gameObj.id,
+            name: gameObj.name,
+            category: gameObj.category,
+            img: gameObj.img,
+            href: gameObj.href,
+            lastPlayed: Date.now()
+        });
+        saveLibrary(lib.slice(0, 2));
+        renderLibrary();
+    }
+
+    function renderLibrary() {
+        const container = document.getElementById('library-rows');
+        if (!container) return;
+        const lib = getLibrary();
+        container.innerHTML = '';
+
+        lib.slice(0, 2).forEach(game => {
+            const row = document.createElement('div');
+            row.className = 'playds';
+
+            const img = document.createElement('img');
+            img.src = game.img;
+            img.alt = game.name;
+
+            const titleDiv = document.createElement('div');
+            titleDiv.className = 'dota';
+            titleDiv.innerHTML = `<h5>${game.name}</h5><p>${game.category}</p>`;
+
+            const timeDiv = document.createElement('div');
+            timeDiv.className = 'dota';
+            timeDiv.innerHTML = `<h5>Last Played</h5><p>${formatApproxTimeAgo(game.lastPlayed)}</p>`;
+
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.textContent = 'Play';
+            btn.addEventListener('click', () => {
+                recordGamePlay(game);
+                window.location.href = game.href;
+            });
+
+            row.appendChild(img);
+            row.appendChild(titleDiv);
+            row.appendChild(timeDiv);
+            row.appendChild(btn);
+            container.appendChild(row);
+        });
+    }
+
+    document.querySelectorAll('.play-link').forEach(link => {
+        link.addEventListener('click', function () {
+            recordGamePlay({
+                id: this.dataset.gameId,
+                name: this.dataset.gameName,
+                category: this.dataset.gameCat,
+                img: this.dataset.gameImg,
+                href: this.getAttribute('href')
+            });
+        });
+    });
+
+    renderLibrary();
+    setInterval(renderLibrary, 5000);
+    window.addEventListener('pageshow', renderLibrary);
+})();
+</script>
+</body>
+</html>

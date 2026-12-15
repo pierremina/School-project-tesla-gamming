@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#172554">
+  <title>English Test | تعلّم الإنجليزية</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="English Test"><span class="brand-icon">E</span><span>English <b>Test</b></span></a>
+    <div class="top-actions"><a class="quit-btn" href="../../index.html" aria-label="العودة إلى المشروع الرئيسي">Quit</a><span id="levelBadge" class="level-badge">المستوى: مبتدئ</span><button id="soundToggle" class="icon-btn" title="تشغيل/كتم الصوت" aria-label="تشغيل أو كتم الصوت">🔊</button></div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">اتعلّم • اتدرّب • اتقدّم</span>
+        <h1>الإنجليزي بتاعك<br><span>هيبقى أقوى!</span></h1>
+        <p>اتعلّم كلمات وقواعد، اقرأ وتدرّب على الكتابة، واجمع نقاطك في طريقك لإتقان الإنجليزية.</p>
+        <div class="hero-stats"><div><strong id="totalXp">0</strong><small>نقطة خبرة</small></div><div><strong id="completedCount">0</strong><small>إجابة صحيحة</small></div><div><strong>3</strong><small>مستويات</small></div></div>
+      </div>
+      <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one">A</div><div class="orbit orbit-two">あ</div><div class="book">📘</div><div class="floating f1">Hello!</div><div class="floating f2">Learn</div><div class="floating f3">123</div></div>
+    </section>
+
+    <section class="progress-card">
+      <div class="progress-heading"><div><strong>رحلتك التعليمية</strong><p>كل تدريب صغير بيقرّبك من هدفك.</p></div><span id="progressText">0% مكتمل</span></div>
+      <div class="progress-track"><div id="progressBar"></div></div>
+    </section>
+
+    <nav class="tabs" aria-label="أقسام اللعبة">
+      <button class="tab active" data-section="home">🏠 الرئيسية</button>
+      <button class="tab" data-section="vocab">🧠 الكلمات</button>
+      <button class="tab" data-section="grammar">📚 الجرامر</button>
+      <button class="tab" data-section="reading">📖 القراءة</button>
+      <button class="tab" data-section="writing">✍️ الكتابة</button>
+    </nav>
+
+    <section id="home" class="panel active">
+      <div class="section-title"><div><span class="eyebrow">اختار تدريبك</span><h2>ابدأ من هنا</h2></div><span class="pill">مناسب للمبتدئ والمتوسط</span></div>
+      <div class="learning-grid">
+        <button class="feature-card blue" data-go="vocab"><span class="feature-icon">🧠</span><strong>مغامرة الكلمات</strong><small>ترجمة، معاني، وإكمال حروف</small><span class="card-arrow">←</span></button>
+        <button class="feature-card purple" data-go="grammar"><span class="feature-icon">📚</span><strong>مدرسة الجرامر</strong><small>افهم القواعد واختبر نفسك</small><span class="card-arrow">←</span></button>
+        <button class="feature-card orange" data-go="reading"><span class="feature-icon">📖</span><strong>اقرأ وافهم</strong><small>نصوص قصيرة وأسئلة فهم</small><span class="card-arrow">←</span></button>
+        <button class="feature-card gold" data-go="writing"><span class="feature-icon">✍️</span><strong>تحدي الكتابة</strong><small>اكتب الجملة الإنجليزية صح</small><span class="card-arrow">←</span></button>
+      </div>
+      <div class="daily-tip"><span>💡</span><div><strong>نصيحة اليوم</strong><p>ذاكر 10 دقائق يوميًا، واستخدم الكلمات الجديدة في جمل من عندك. الاستمرار أهم من المذاكرة الطويلة مرة واحدة.</p></div></div>
+    </section>
+
+    <section id="vocab" class="panel">
+      <div class="section-title"><div><span class="eyebrow">Vocabulary</span><h2>مغامرة الكلمات</h2><p>اختار نوع التدريب، وبعدها جاوب واجمع نقاط.</p></div></div>
+      <div class="mode-switch" id="vocabModes"><button class="mode active" data-mode="en">إنجليزي ← عربي</button><button class="mode" data-mode="ar">عربي ← إنجليزي</button><button class="mode" data-mode="spell">أكمل الحروف</button></div>
+      <div class="quiz-card"><div class="question-meta"><span id="vocabCounter">السؤال 1</span><span class="points">⭐ +10 نقاط</span></div><div id="vocabPrompt" class="big-question">Apple</div><p id="vocabHint" class="hint">ما معنى الكلمة؟</p><div id="vocabAnswers" class="answers"></div><div id="vocabFeedback" class="feedback" aria-live="polite"></div><button id="nextVocab" class="primary-btn" disabled>السؤال التالي ←</button></div>
+    </section>
+
+    <section id="grammar" class="panel">
+      <div class="section-title"><div><span class="eyebrow">Grammar Lab</span><h2>مدرسة الجرامر</h2><p>دروس مبسطة للمراحل المختلفة، ثم اختبر فهمك.</p></div></div>
+      <div class="lesson-grid" id="lessonGrid"></div>
+      <div class="quiz-card grammar-quiz"><div class="question-meta"><span id="grammarCounter">اختبار القواعد</span><span class="points">⭐ +15 نقاط</span></div><div id="grammarPrompt" class="big-question">He ___ to school every day.</div><div id="grammarAnswers" class="answers"></div><div id="grammarFeedback" class="feedback" aria-live="polite"></div><button id="nextGrammar" class="primary-btn" disabled>السؤال التالي ←</button></div>
+    </section>
+
+    <section id="reading" class="panel">
+      <div class="section-title"><div><span class="eyebrow">Reading</span><h2>اقرأ وافهم</h2><p>اقرأ النص بهدوء ثم أجب عن السؤال.</p></div></div>
+      <article class="reading-card"><span class="pill">A short story</span><h3>A Day at the Park</h3><p class="english-text">Mona goes to the park every Friday. She meets her friends and they play football. After that, they eat sandwiches and talk about school. Mona loves spending time with her friends.</p><button id="readAloud" class="secondary-btn">🔊 اقرأ النص بصوت</button></article>
+      <div class="quiz-card"><div class="question-meta"><span>سؤال الفهم</span><span class="points">⭐ +10 نقاط</span></div><div class="big-question">When does Mona go to the park?</div><div id="readingAnswers" class="answers"></div><div id="readingFeedback" class="feedback" aria-live="polite"></div><button id="retryReading" class="primary-btn" disabled>جرّب سؤالًا آخر</button></div>
+    </section>
+
+    <section id="writing" class="panel">
+      <div class="section-title"><div><span class="eyebrow">Writing</span><h2>تحدي الكتابة</h2><p>ترجم الجملة العربية إلى الإنجليزية.</p></div></div>
+      <div class="quiz-card"><div class="question-meta"><span>اكتب الترجمة</span><span class="points">⭐ +15 نقاط</span></div><div id="writingPrompt" class="big-question">أنا أحب القراءة.</div><input id="writingInput" class="writing-input" type="text" placeholder="Write your answer in English..." autocomplete="off"><button id="checkWriting" class="primary-btn">تحقق من الإجابة</button><div id="writingFeedback" class="feedback" aria-live="polite"></div><button id="nextWriting" class="secondary-btn" disabled>جملة جديدة ←</button></div>
+    </section>
+  </main>
+  <footer>English Test <span>•</span> تعلّم كل يوم، خطوة بخطوة 💙</footer>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>
